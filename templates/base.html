@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Symphonie des données</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>🎼 Symphonie</h2>
+        <a href="/">📊 Dashboard</a>
+        <a href="/upload">⬆ Upload</a>
+        <a href="/datasets">📁 Datasets</a>
+        <a href="/models">🤖 Modèles IA</a>
+        <a href="/predict-image">🔎 Prediction</a>
+        <a href="/audit">📋 Audit Logs</a>
+    </aside>
+
+    <main class="content">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>

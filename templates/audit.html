@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Audit Logs</h1>
+<p class="subtitle">Traçabilité complète des actions réalisées sur les datasets</p>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Action</th>
+        <th>Détail</th>
+    </tr>
+
+    {% for log in logs %}
+    <tr>
+        <td>{{ log["created_at"] }}</td>
+        <td><span class="badge">{{ log["action"] }}</span></td>
+        <td>{{ log["details"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Dashboard de supervision</h1>
+<p class="subtitle">Suivi du cycle de vie des datasets IA</p>
+
+<div class="cards">
+    <div class="card blue">
+        <h3>📁 Datasets</h3>
+        <p>{{ total_datasets }}</p>
+    </div>
+
+    <div class="card purple">
+        <h3>📦 Versions</h3>
+        <p>{{ total_versions }}</p>
+    </div>
+
+    <div class="card green">
+        <h3>📄 Fichiers</h3>
+        <p>{{ total_files }}</p>
+    </div>
+
+    <div class="card orange">
+        <h3>🤖 Modèles</h3>
+        <p>{{ total_models }}</p>
+    </div>
+
+    <div class="card red">
+        <h3>🎯 Accuracy</h3>
+        <p>{{ avg_accuracy }}</p>
+    </div>
+
+    <div class="card dark">
+        <h3>📋 Logs</h3>
+        <p>{{ total_logs }}</p>
+    </div>
+
+    <div class="card">
+        <h3>💾 Stockage KB</h3>
+        <p>{{ total_storage }}</p>
+    </div>
+</div>
+
+<div class="grid">
+
+    <section class="panel">
+        <h2>Évolution des performances IA</h2>
+        <canvas id="accuracyChart"></canvas>
+    </section>
+
+    <section class="panel">
+        <h2>Répartition des stages</h2>
+        <canvas id="stageChart"></canvas>
+    </section>
+
+</div>
+
+<section class="panel">
+    <h2>Cycle de vie des données</h2>
+
+    <div class="timeline">
+        <div class="timeline-step">
+            <span>1</span>
+            <strong>Ingestion</strong>
+            <p>Upload du fichier</p>
+        </div>
+
+        <div class="timeline-step">
+            <span>2</span>
+            <strong>Validation</strong>
+            <p>Contrôle format et qualité</p>
+        </div>
+
+        <div class="timeline-step">
+            <span>3</span>
+            <strong>Cleaning</strong>
+            <p>Nettoyage et suppression doublons</p>
+        </div>
+
+        <div class="timeline-step">
+            <span>4</span>
+            <strong>Processing</strong>
+            <p>Encodage et structuration</p>
+        </div>
+
+        <div class="timeline-step">
+            <span>5</span>
+            <strong>Training</strong>
+            <p>Alimentation du modèle IA</p>
+        </div>
+
+        <div class="timeline-step">
+            <span>6</span>
+            <strong>Monitoring</strong>
+            <p>Suivi et audit</p>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Dernières actions d'audit</h2>
+<br>
+<a class="btn" href="/train-images">Entraîner modèle images</a>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Action</th>
+            <th>Détail</th>
+        </tr>
+
+        {% for log in last_logs %}
+        <tr>
+            <td>{{ log["created_at"] }}</td>
+            <td>{{ log["action"] }}</td>
+            <td>{{ log["details"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+
+<script>
+const accuracyLabels = [
+    {% for item in model_results %}
+        "{{ item['version_name'] }}",
+    {% endfor %}
+];
+
+const accuracyValues = [
+    {% for item in model_results %}
+        {{ item['accuracy'] }},
+    {% endfor %}
+];
+
+new Chart(document.getElementById("accuracyChart"), {
+    type: "line",
+    data: {
+        labels: accuracyLabels,
+        datasets: [{
+            label: "Accuracy",
+            data: accuracyValues,
+            tension: 0.4
+        }]
+    }
+});
+
+
+const stageLabels = [
+    {% for item in stages %}
+        "{{ item['stage'] }}",
+    {% endfor %}
+];
+
+const stageValues = [
+    {% for item in stages %}
+        {{ item['COUNT(*)'] }},
+    {% endfor %}
+];
+
+new Chart(document.getElementById("stageChart"), {
+    type: "doughnut",
+    data: {
+        labels: stageLabels,
+        datasets: [{
+            data: stageValues
+        }]
+    }
+});
+</script>
+
+{% endblock %}

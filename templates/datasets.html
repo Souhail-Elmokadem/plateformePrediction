@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Registre des datasets</h1>
+<p class="subtitle">Versioning, gouvernance et cycle de vie des données</p>
+
+<table>
+    <tr>
+        <th>ID Version</th>
+        <th>Dataset</th>
+        <th>Version</th>
+        <th>Stage</th>
+        <th>Status</th>
+        <th>Lignes</th>
+        <th>Colonnes</th>
+        <th>Valeurs manquantes</th>
+        <th>Fichier</th>
+        <th>Type</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for d in datasets %}
+    <tr>
+        <td>{{ d["id"] }}</td>
+        <td>{{ d["name"] }}</td>
+        <td>{{ d["version_name"] }}</td>
+        <td><span class="badge">{{ d["stage"] }}</span></td>
+        <td>{{ d["status"] }}</td>
+        <td>{{ d["rows_count"] }}</td>
+        <td>{{ d["columns_count"] }}</td>
+        <td>{{ d["missing_values"] }}</td>
+        <td>{{ d["file_name"] }}</td>
+        <td>{{ d["file_type"] }}</td>
+        <td>
+            {% if d["stage"] == "RAW" and d["file_type"] == "csv" %}
+                <a class="btn" href="/clean/{{ d['id'] }}">Cleaning</a>
+            {% endif %}
+
+            {% if d["stage"] == "CLEANED" %}
+                <a class="btn" href="/process/{{ d['id'] }}">Processing</a>
+            {% endif %}
+
+            {% if d["stage"] == "PROCESSED" %}
+                <a class="btn" href="/train/{{ d['id'] }}">Training IA</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

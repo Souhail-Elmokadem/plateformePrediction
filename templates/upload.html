@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Ajouter un dataset</h1>
+<p class="subtitle">Ingestion de données CSV, image ou audio</p>
+
+<form method="POST" enctype="multipart/form-data" class="form-card">
+
+    <label>Nom du dataset</label>
+    <input type="text" name="dataset_name" required>
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <label>Label image</label>
+    <input type="text" name="label" placeholder="Ex : mobilier_urbain, signalisation">
+
+    <label>Fichier</label>
+    <input type="file" name="file" accept=".csv,.png,.jpg,.jpeg,.wav,.mp3" required>
+
+    <button type="submit">Uploader le dataset</button>
+
+</form>
+
+{% endblock %}

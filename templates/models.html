@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Modèles entraînés</h1>
+<p class="subtitle">Association entre datasets versionnés et modèles IA</p>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Dataset</th>
+        <th>Version</th>
+        <th>Stage</th>
+        <th>Algorithme</th>
+        <th>Accuracy</th>
+        <th>Date entraînement</th>
+    </tr>
+
+    {% for model in models %}
+    <tr>
+        <td>{{ model["id"] }}</td>
+        <td>{{ model["name"] }}</td>
+        <td>{{ model["version_name"] }}</td>
+        <td><span class="badge">{{ model["stage"] }}</span></td>
+        <td>{{ model["algorithm"] }}</td>
+        <td>{{ model["accuracy"] }}</td>
+        <td>{{ model["trained_at"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

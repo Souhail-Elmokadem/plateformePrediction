@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Tester une image</h1>
+<p class="subtitle">Prédiction automatique avec le modèle image entraîné</p>
+
+<form method="POST" enctype="multipart/form-data" class="form-card">
+
+    <label>Image à tester</label>
+    <input type="file" name="file" accept=".png,.jpg,.jpeg" required>
+
+    <button type="submit">Prédire l'image</button>
+
+</form>
+
+{% if prediction %}
+<section class="panel result-box">
+    <h2>Résultat de la prédiction</h2>
+
+    <p>Catégorie prédite : <strong>{{ prediction }}</strong></p>
+    <p>Confiance : <strong>{{ confidence }} %</strong></p>
+
+    <img src="/uploads/{{ image_name }}" width="260">
+</section>
+{% endif %}
+
+{% endblock %}
